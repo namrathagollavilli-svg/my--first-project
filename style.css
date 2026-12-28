@@ -1,0 +1,435 @@
+:root {
+  color-scheme: light;
+  /* Light mode color palette */
+  --bg-top: #fff7ed;
+  --bg-bottom: #fed7aa;
+  --card-bg: #ffffff;
+  --surface-bg: #f8fafc;
+  --track-bg: #e2e8f0;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-text: #4f46e5;
+  --success: #10b981;
+  --danger: #ef4444;
+  --danger-bg: #fef2f2;
+  --radius: 14px;
+  --shadow: 0 12px 32px rgba(30, 41, 59, 0.08);
+}
+
+/* Dark mode color palette (activated when HTML has data-theme="dark") */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-top: #0f172a;
+  --bg-bottom: #1e293b;
+  --card-bg: #162033;
+  --surface-bg: #1e293b;
+  --track-bg: #334155;
+  --text-main: #f1f5f9;
+  --text-muted: #94a3b8;
+  --border: #334155;
+  --border-hover: #475569;
+  --primary: #6366f1;
+  --primary-hover: #818cf8;
+  --primary-text: #a5b4fc;
+  --success: #10b981;
+  --danger: #f87171;
+  --danger-bg: rgba(248, 113, 113, 0.14);
+  --shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Makes sizing easier and removes default spacing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-page background and centered layout */
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 16px;
+  transition: background 0.25s ease, color 0.25s ease;
+}
+
+/* Hides a label visually while keeping it readable for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Main white card */
+.app {
+  width: 100%;
+  max-width: 520px;
+  background-color: var(--card-bg);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  padding: 28px;
+  transition: background-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Title, welcome message, and theme toggle */
+.app-header {
+  margin-bottom: 22px;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.welcome-message {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 4px;
+}
+
+.theme-toggle {
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-main);
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--primary);
+}
+
+.app-header h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.subtitle {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: var(--text-muted);
+}
+
+/* Progress bar area */
+.progress-section {
+  background-color: var(--surface-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  margin-bottom: 20px;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  margin-bottom: 10px;
+  color: var(--text-muted);
+}
+
+#progress-percent {
+  font-weight: 700;
+  color: var(--primary-text);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--track-bg);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--primary), var(--success));
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Input box + Add button */
+.task-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.task-input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font-size: 1rem;
+  /* Prevents unwanted auto-zoom on mobile phones */
+  color: var(--text-main);
+  background-color: var(--surface-bg);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.task-input:focus {
+  border-color: var(--primary);
+  background-color: var(--card-bg);
+}
+
+.form-error {
+  margin: -12px 0 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.add-btn {
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background-color: var(--primary);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.add-btn:active {
+  transform: scale(0.97);
+}
+
+/* Task list */
+.task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.task-item:hover {
+  border-color: var(--border-hover);
+}
+
+/* Custom circular checkbox */
+.task-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border: 2px solid var(--border-hover);
+  border-radius: 50%;
+  background-color: var(--card-bg);
+  cursor: pointer;
+  position: relative;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.task-checkbox:checked {
+  background-color: var(--success);
+  border-color: var(--success);
+}
+
+.task-checkbox:checked::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 5px;
+  height: 10px;
+  border: solid #ffffff;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.task-checkbox:focus-visible,
+.add-btn:focus-visible,
+.delete-btn:focus-visible,
+.theme-toggle:focus-visible,
+.reset-btn:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Task text */
+.task-text {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+/* Style for completed tasks */
+.task-item.completed {
+  background-color: var(--surface-bg);
+}
+
+.task-item.completed .task-text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+/* Delete button */
+.delete-btn {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.delete-btn:hover {
+  color: var(--danger);
+  background-color: var(--danger-bg);
+}
+
+/* Empty state message */
+.empty-state {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 20px 8px 6px;
+}
+
+/* Footer actions (Reset completed button) */
+.list-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.reset-btn {
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  background-color: transparent;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.reset-btn:hover:not(:disabled) {
+  color: var(--primary-text);
+  border-color: var(--primary-text);
+  background-color: var(--surface-bg);
+}
+
+.reset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Adjustments for smaller phone screens */
+@media (max-width: 480px) {
+  body {
+    padding: 18px 12px;
+  }
+
+  .app {
+    padding: 20px 16px;
+    border-radius: 16px;
+  }
+
+  .header-top {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .app-header h1 {
+    font-size: 1.4rem;
+    line-height: 1.2;
+    overflow-wrap: break-word;
+  }
+
+  .task-form {
+    flex-direction: column;
+  }
+
+  .add-btn {
+    width: 100%;
+    padding: 13px;
+  }
+}
+
+/* Respect users who prefer less animation */
+@media (prefers-reduced-motion: reduce) {
+
+  body,
+  .app,
+  .progress-section,
+  .progress-fill,
+  .task-input,
+  .add-btn,
+  .task-item,
+  .task-checkbox,
+  .task-text,
+  .delete-btn,
+  .theme-toggle,
+  .reset-btn {
+    transition: none;
+  }
+}

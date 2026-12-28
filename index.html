@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the website fit nicely on phones and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Daily Tasks</title>
+  <!-- Built-in tab icon (fixes the 404 favicon.ico error in Chrome) -->
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 16.5l4.5 4.5L23 11.5' fill='none' stroke='%23ffffff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <!-- Connects our style file (the paint and layout) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <!-- Main card that holds our entire to-do list app -->
+  <main class="app">
+    <header class="app-header">
+      <div class="header-top">
+        <div>
+          <!-- Welcome message (updated by JavaScript based on time of day) -->
+          <p class="welcome-message" id="welcome-message">Welcome back!</p>
+          <!-- Try changing this heading yourself! -->
+          <h1>namratha's daily tasks</h1>
+        </div>
+        <!-- Dark / Light mode toggle button -->
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false"
+          aria-label="Switch to dark mode">
+          🌙 Dark
+        </button>
+      </div>
+      <p class="subtitle">Small steps, every day.</p>
+    </header>
+
+    <!-- Progress bar section -->
+    <section class="progress-section" aria-label="Task progress">
+      <div class="progress-info">
+        <span id="progress-text">0 of 0 tasks completed</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+        id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </section>
+
+    <!-- Form for adding a new task -->
+    <form class="task-form" id="task-form" autocomplete="off">
+      <label for="task-input" class="sr-only">New task</label>
+      <input type="text" id="task-input" class="task-input" placeholder="What do you need to do today?" maxlength="120"
+        required>
+      <button type="submit" class="add-btn">Add</button>
+    </form>
+
+    <!-- Friendly error shown if someone submits only spaces -->
+    <p class="form-error" id="form-error" role="alert" hidden>
+      Please type a task before clicking Add.
+    </p>
+
+    <!-- The list where all tasks will appear -->
+    <ul class="task-list" id="task-list" aria-label="Daily tasks"></ul>
+
+    <!-- Friendly message shown when there are no tasks yet -->
+    <p class="empty-state" id="empty-state">
+      No tasks yet. Add your first task above!
+    </p>
+
+    <!-- Actions below the task list -->
+    <div class="list-actions">
+      <button type="button" class="reset-btn" id="reset-completed-btn" disabled>
+        Reset completed
+      </button>
+    </div>
+  </main>
+
+  <!-- Connects our JavaScript file (the actions and saving) -->
+  <script src="script.js"></script>
+</body>
+
+</html>
